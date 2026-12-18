@@ -1,0 +1,54 @@
+H&H — Free website with private product admin
+==============================================
+
+WHAT THIS VERSION DOES
+- Public H&H website reads its product catalogue from Supabase.
+- Private admin page: admin sign-in, add/edit/delete products, upload product photos,
+  set a display price and show/hide products.
+- Customers order through WhatsApp. This is not automated checkout/payment processing.
+- Hosting can be free with GitHub Pages; database/auth/photo storage use Supabase Free,
+  subject to its current quotas and policies.
+
+IMPORTANT SECURITY
+- Do not share your password with anyone.
+- Do not put a Supabase service_role/secret key in config.js. Only use the anon/public key.
+- Keep Supabase email sign-up disabled. Create only your own admin user in the dashboard.
+- The SQL policies allow signed-in users to manage products, so do not enable public sign-ups.
+- Product photos are publicly viewable as they appear on the public website.
+
+SETUP (one-time)
+1. Create a free Supabase account/project: https://supabase.com/
+2. In the project, open SQL Editor -> New query.
+3. Copy all text from supabase-setup.sql, paste it into SQL Editor, and Run.
+4. Open Project Settings -> API (or API Keys). Copy the Project URL and anon/public key.
+   Paste them into config.js, replacing the two YOUR_... placeholders.
+   Never copy the service_role key.
+5. In Authentication -> Providers / Sign In settings, turn OFF public email sign-ups.
+   (Exact menu wording may change.)
+6. In Authentication -> Users, add/invite your own email as a user and set a password.
+   Use that email/password at admin.html. Never send the password in chat.
+7. Test the admin page locally or after publishing: sign in, add a test product,
+   upload a photo, save, then check index.html. Delete the test product if needed.
+
+PUBLISH FREE WITH GITHUB PAGES
+1. Create/sign in to GitHub: https://github.com/
+2. Create a PUBLIC repository, e.g. handh-website.
+3. Upload these files to the repository root:
+   index.html, admin.html, config.js
+   (You can also upload this guide and the SQL file for your own reference.)
+4. Open repository Settings -> Pages.
+5. Under Build and deployment, choose Deploy from a branch, branch main, folder /(root), Save.
+6. Wait for the published URL shown in the Pages section.
+7. Open the public site URL. Admin page is the same URL plus /admin.html.
+
+ADDING PRODUCTS
+- Visit your published site URL plus /admin.html.
+- Sign in using the admin user you created in Supabase.
+- Fill product name, description, price and choose an image from your phone.
+- Tick "Show on public website" and Save product.
+- Edit, hide or delete products from the list.
+
+FREE-TIER NOTES
+Free plans have usage limits and terms can change. GitHub Pages is static hosting.
+Supabase Free may have quotas, inactivity pausing or other plan limits. Check their current
+plan pages before relying on it for business operations. A custom domain is optional and paid.
